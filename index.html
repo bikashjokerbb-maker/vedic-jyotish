@@ -50,7 +50,7 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=document.getElementById('payBtn');btn.disabled=true;btn.textContent='Preparing UPI payment…';
  const customer={name:document.getElementById('custName').value,email:document.getElementById('custEmail').value,phone:document.getElementById('custPhone').value};
  try{
-  const response=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({serviceId:selected,customer,question:document.getElementById('question').value})});
+  const response=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({serviceId:selected,customer,birthDetails:{dob:document.getElementById('birthDob').value,birthTime:document.getElementById('birthTime').value,birthPlace:document.getElementById('birthPlace').value},question::document.getElementById('question').value})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to create order');
   activeOrderReference=data.reference;document.getElementById('orderForm').style.display='none';document.getElementById('paymentPanel').style.display='block';
   document.getElementById('paymentOrderRef').textContent='Order ID: '+data.reference+' · Amount: ₹'+data.amount;
