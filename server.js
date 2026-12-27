@@ -23,11 +23,26 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname,'public')));
 app.post('/api/create-order',(req,res)=>{
  try{
-  const {serviceId,customer,question}=req.body||{},service=services[serviceId];
+  const {serviceId,customer,question,birthDetails}=req.body||{},service=services[serviceId];
   if(!service)return res.status(400).json({error:'Please select a valid service.'});
   if(!customer?.name?.trim()||!customer?.email?.trim()||!customer?.phone?.trim())return res.status(400).json({error:'Name, email and phone are required.'});
+  let birth={};
+if(serviceId==='kundli'){
+ if(!birthDetails?.dob?.trim() ||
+    !birthDetails?.birthTime?.trim() ||
+    !birthDetails?.birthPlace?.trim()){
+  return res.status(400).json({
+   error:'Date of birth, exact birth time and birthplace are required.'
+  });
+ }
+ birth={
+  dob:birthDetails.dob.trim(),
+  birthTime:birthDetails.birthTime.trim(),
+  birthPlace:birthDetails.birthPlace.trim()
+ };
+}
   const reference=makeId(),amount=service.amount/100;
-  const row={reference,serviceId,service:service.name,amount,currency:'INR',customer:{name:customer.name.trim(),email:customer.email.trim(),phone:customer.phone.trim()},question:serviceId==='prashna'?String(question||'').trim():'',status:'awaiting_payment',utr:'',createdAt:new Date().toISOString()};
+  const row={reference,serviceId,service:service.name,amount,currency:'INR',customer:{name:customer.name.trim(),email:customer.email.trim(),phone:customer.phone.trim()},birthDetails:birth,question:serviceId==='prashna'?String(question||'').trim():'',status:'awaiting_payment',utr:'',createdAt:new Date().toISOString()};
   const rows=readOrders();rows.unshift(row);writeOrders(rows);
   const params=new URLSearchParams({pa:UPI_ID,pn:UPI_NAME,am:amount.toFixed(2),cu:'INR',tn:'Jyotir '+reference});
   res.json({reference,amount,currency:'INR',service:service.name,upiId:UPI_ID,upiLink:'upi://pay?'+params.toString()});
