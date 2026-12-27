@@ -29,6 +29,17 @@
 </main><section class="admin wrap" id="admin"><div class="eyebrow">Private area</div><h2>Customer orders</h2><p style="color:var(--muted)">Order references, service selection and verified payment status.</p><div style="overflow:auto"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Service</th><th>Amount</th><th>Status</th><th>UPI UTR</th><th>Created</th><th>Verify</th></tr></thead><tbody id="ordersBody"></tbody></table></div></section>
 <footer class="footer"><div class="wrap footrow"><div><div class="brand">VEDIC JYOTISH</div><div>Vedic Astrology Studio</div></div><div>© <span id="year"></span> Vedic Jyotish. All rights reserved.<br>Astrology is a traditional belief-based practice, not a substitute for professional advice.</div><div><a href="#services">Services</a> · <a href="#gems">Gemstones</a> · <a href="#home">Back to top ↑</a></div></div></footer>
 <div class="modal" id="orderModal"><div class="dialog"><div class="eyebrow">Secure order</div><h2 id="modalTitle">Place your order</h2><p id="modalPrice"></p><form id="orderForm"><div class="field"><label for="custName">Full name</label><input id="custName" required maxlength="100" autocomplete="name"></div><div class="field"><label for="custEmail">Email address</label><input id="custEmail" type="email" required maxlength="150" autocomplete="email"></div><div class="field"><label for="custPhone">Mobile number</label><input id="custPhone" type="tel" required maxlength="20" autocomplete="tel"></div><div class="field" id="questionField" style="display:none"><label for="question">Your Prashna question</label><textarea id="question" maxlength="1000" placeholder="Write one clear question"></textarea></div><div class="dialog-actions"><button type="button" class="ghost" onclick="closeOrder()">Cancel</button><button type="submit" class="btn" id="payBtn">Continue to payment</button></div></form>
+ <div class="field"><label for="birthDob">Date of birth</label>
+  <input id="birthDob" type="date" required>
+</div>
+<div class="field">
+  <label for="birthTime">Exact time of birth</label>
+  <input id="birthTime" type="time" required>
+</div>
+<div class="field">
+  <label for="birthPlace">Place of birth</label>
+  <input id="birthPlace" type="text" placeholder="City, State, Country" required>
+</div>
 <div id="paymentPanel" style="display:none;margin-top:18px">
  <div style="padding:14px;border:1px solid rgba(201,166,94,.4);border-radius:12px;text-align:center">
   <h3 style="margin:0 0 8px">Pay using any UPI app</h3><p id="paymentOrderRef" style="font-size:13px"></p>
