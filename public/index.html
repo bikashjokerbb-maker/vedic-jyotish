@@ -35,7 +35,19 @@
 
 <div class="field">
   <label for="birthTime">Exact birth time</label>
-  <input id="birthTime" type="text" placeholder="Example: 02:30 PM" pattern="(0[1-9]|1[0-2]):[0-5][0-9] (AM|PM)" required>
+  <div style="display:flex;gap:8px">
+  <select id="birthHour" required>
+    <option value="">Hour</option>
+  </select>
+  <select id="birthMinute" required>
+    <option value="">Minute</option>
+  </select>
+  <select id="birthAmPm" required>
+    <option value="">AM/PM</option>
+    <option value="AM">AM</option>
+    <option value="PM">PM</option>
+  </select>
+</div>
 </div>
 
 <div class="field">
@@ -57,14 +69,26 @@
 <p style="font-size:10px;margin-top:15px">Your details are used to manage this order. Do not enter highly sensitive personal information.</p></div></div><div class="toast" id="toast"></div>
 <script>
 const catalog={kundli:['Complete Kundli Reading',999],career:['Career & Profession Report',999],marriage:['Marriage Yog Report',999],jobbusiness:['Job or Business Guidance',999],lifepath:['Premium Life Path Report',999],prashna:['Prashna Kundli – Yes / No',360]};let selected='kundli';const modal=document.getElementById('orderModal');function openOrder(id){selected=id;document.getElementById('modalTitle').textContent=catalog[id][0];document.getElementById('modalPrice').textContent='Total: ₹'+catalog[id][1]+' · INR';document.getElementById('questionField').style.display=id==='prashna'?'block':'none';document.getElementById('question').required=id==='prashna';modal.classList.add('show')}function closeOrder(){modal.classList.remove('show')}function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),5000)}document.getElementById('year').textContent=new Date().getFullYear();
-
+for(let h=1;h<=12;h++){
+ const o=document.createElement('option');
+ o.value=String(h).padStart(2,'0');
+ o.textContent=String(h).padStart(2,'0');
+ document.getElementById('birthHour').appendChild(o);
+}
+for(let m=0;m<60;m++){
+ const o=document.createElement('option');
+ o.value=String(m).padStart(2,'0');
+ o.textContent=String(m).padStart(2,'0');
+ document.getElementById('birthMinute').appendChild(o);
+}
 let activeOrderReference='';
 document.getElementById('orderForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=document.getElementById('payBtn');btn.disabled=true;btn.textContent='Preparing UPI payment…';
  const customer={name:document.getElementById('custName').value,email:document.getElementById('custEmail').value,phone:document.getElementById('custPhone').value};
  try{
-  const response=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({serviceId:selected,customer,birthDetails:{dob:document.getElementById('birthDob').value,birthTime:document.getElementById('birthTime').value,birthPlace:document.getElementById('birthPlace').value},question:document.getElementById('question').value})})
-  activeOrderReference=data.reference;document.getElementById('orderForm').style.display='none';document.getElementById('paymentPanel').style.display='block';
+  const response=await fetch ('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({serviceId:selected,customer,birthDetails:{dob:document.getElementById('birthDob').value,birthTime:document.getElementById('birthHour').value+':'+document.getElementById('birthMinute').value+' '+document.getElementById('birthAmPm').value,birthPlace:document.getElementById('birthPlace').value},question:document.getElementById('question').value})})
+  const data=await response.json();
+if(!response.ok)throw new Error(data.error||'Unable to create order');activeOrderReference=data.reference;document.getElementById('orderForm').style.display='none';document.getElementById('paymentPanel').style.display='block';
   document.getElementById('paymentOrderRef').textContent='Order ID: '+data.reference+' · Amount: ₹'+data.amount;
   document.getElementById('upiPayLink').href=data.upiLink;
   document.getElementById('upiQr').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(data.upiLink);
