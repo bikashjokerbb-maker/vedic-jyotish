@@ -52,17 +52,30 @@ if(serviceId==='kundli'){
   const reference=makeId(),amount=service.amount/100;
   const row={reference,serviceId,service:service.name,amount,currency:'INR',customer:{name:customer.name.trim(),email:customer.email.trim(),phone:customer.phone.trim()},birthDetails:birth,question:serviceId==='prashna'?String(question||'').trim():'',status:'awaiting_payment',utr:'',createdAt:new Date().toISOString()};
   const rows=readOrders();rows.unshift(row);writeOrders(rows);
-   transporter.sendMail({
-  from: process.env.NOTIFY_EMAIL,
-  to: process.env.NOTIFY_EMAIL,
-  subject: 'New Astrology Order - ' + row.reference,
-  text: 'New order received!\n\nService: ' + row.service +
-    '\nCustomer: ' + row.customer.name +
-    '\nEmail: ' + row.customer.email +
-    '\nPhone: ' + row.customer.phone +
-    '\nAmount: Rs. ' + row.amount +
-    '\nOrder ID: ' + row.reference
-}).catch(err => console.error('Email notification failed:', err));
+   fetch('https://api.resend.com/emails', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer ' + process.env.RESEND_API_KEY,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    from: 'Vedic Jyotish <onboarding@resend.dev>',
+    to: [process.env.NOTIFY_EMAIL],
+    subject: 'New Astrology Order - ' + row.reference,
+    text: 'New order received!\n\nService: ' + row.service +
+      '\nCustomer: ' + row.customer.name +
+      '\nEmail: ' + row.customer.email +
+      '\nPhone: ' + row.customer.phone +
+      '\nAmount: Rs. ' + row.amount +
+      '\nOrder ID: ' + row.reference
+  })
+})
+.then(async response => {
+  if (!response.ok) {
+    console.error('Resend email failed:', await response.text());
+  }
+})
+.catch(err => console.error('Email notification failed:', err));
   const params=new URLSearchParams({pa:UPI_ID,pn:UPI_NAME,am:amount.toFixed(2),cu:'INR',tn:'Jyotir '+reference});
   res.json({reference,amount,currency:'INR',service:service.name,upiId:UPI_ID,upiLink:'upi://pay?'+params.toString()});
  }catch(e){console.error(e);res.status(500).json({error:'Could not create order. Please try again.'});}
