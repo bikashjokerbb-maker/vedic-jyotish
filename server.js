@@ -22,7 +22,17 @@ const services = {
  marriage:{name:'Marriage Yog Report',amount:99900},
  jobbusiness:{name:'Job or Business Guidance',amount:99900},
  lifepath:{name:'Premium Life Path Report',amount:99900},
- prashna:{name:'Prashna Kundli – Yes / No',amount:36000}
+   prashna:{name:'Prashna Kundli - Yes / No',amount:36000},
+  aquamarine:{name:"Cat's Eye Aquamarine (Beruj Lehsuiya) - 6.25 carats",amount:1800000},
+  emerald:{name:'Natural Brazilian Emerald (Panna) - 6.25 carats',amount:3200000},
+  pukhraj:{name:'Yellow Sapphire (Pukhraj) - 4 carats',amount:4600000},
+  neelam:{name:'Natural Blue Sapphire - 6.5 carats',amount:3200000},
+  manik:{name:'Mozambique Ruby (Manik) - 4.6 carats',amount:2300000},
+  moti:{name:'Pearl (Moti) - 6 carats',amount:1200000},
+  moonga:{name:'Red Coral (Moonga) - 5 carats',amount:1250000},
+  opal:{name:'Australian Opal - 6.99 carats',amount:13900000},
+  gomed:{name:'Hessonite (Gomed) - 8.6 carats',amount:950000},
+  lehsunia:{name:"Cat's Eye (Lehsunia) - 6 carats",amount:210000}
 };
 function readOrders(){try{return JSON.parse(fs.readFileSync(DATA_FILE,'utf8'));}catch{return [];}}
 function writeOrders(rows){fs.writeFileSync(DATA_FILE,JSON.stringify(rows,null,2));}
