@@ -9,6 +9,13 @@ const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(__dirname, 'orders.json');
 const UPI_ID = process.env.UPI_ID || 'bikashjoker.bb@oksbi';
 const UPI_NAME = process.env.UPI_NAME || 'Jyotir Astrology';
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.NOTIFY_EMAIL,
+    pass: process.env.NOTIFY_EMAIL_APP_PASSWORD
+  }
+});
 const services = {
  kundli:{name:'Complete Kundli Reading',amount:99900},
  career:{name:'Career & Profession Report',amount:99900},
