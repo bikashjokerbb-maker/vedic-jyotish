@@ -139,8 +139,32 @@
 </div>
 <p style="font-size:10px;margin-top:15px">Your details are used to manage this order. Do not enter highly sensitive personal information.</p></div></div><div class="toast" id="toast"></div>
 <script>
-const catalog={kundli:['Complete Kundli Reading',999],career:['Career & Profession Report',999],marriage:['Marriage Yog Report',999],jobbusiness:['Job or Business Guidance',999],lifepath:['Premium Life Path Report',999],prashna:['Prashna Kundli - Yes / No',360],aquamarine:["Cat's Eye Aquamarine (Beruj Lehsuiya)",18000],emerald:['Natural Brazilian Emerald (Panna)',32000],pukhraj:['Yellow Sapphire (Pukhraj)',46000],neelam:['Natural Blue Sapphire',32000],manik:['Mozambique Ruby (Manik)',23000],moti:['Pearl (Moti)',12000],moonga:['Red Coral (Moonga)',12500],opal:['Australian Opal',139000],gomed:['Hessonite (Gomed)',9500],lehsunia:["Cat's Eye (Lehsunia)",2100]};
-for(let h=1;h<=12;h++){
+const catalog={kundli:['Complete Kundli Reading',999],career:['Career & Profession Report',999],marriage:['Marriage Yog Report',999],jobbusiness:['Job or Business Guidance',999],lifepath:['Premium Life Path Report',999],prashna:['Prashna Kundli - Yes / No',360],aquamarine:["Cat's Eye Aquamarine (Beruj Lehsuiya)",18000],emerald:['Natural Brazilian Emerald (Panna)',32000],pukhraj:['Yellow Sapphire (Pukhraj)',46000],neelam:['Natural Blue Sapphire',32000],manik:['Mozambique Ruby (Manik)',23000],moti:['Pearl (Moti)',12000],moonga:['Red Coral (Moonga)',12500],opal:['Australian Opal',139000],gomed:['Hessonite (Gomed)',9500],lehsunia:["Cat's Eye (Lehsunia)",2100]};let selected='kundli';
+let selected='kundli';
+const modal=document.getElementById('orderModal');
+
+function openOrder(id){
+  if(!catalog[id]) return;
+  selected=id;
+  document.getElementById('modalTitle').textContent=catalog[id][0];
+  document.getElementById('modalPrice').textContent='Total: ₹'+catalog[id][1]+' · INR';
+  document.getElementById('questionField').style.display=id==='prashna'?'block':'none';
+  document.getElementById('question').required=id==='prashna';
+  modal.classList.add('show');
+}
+
+function closeOrder(){
+  modal.classList.remove('show');
+}
+
+function toast(s){
+  const t=document.getElementById('toast');
+  t.textContent=s;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),5000);
+}
+
+document.getElementById('year').textContent=new Date().getFullYear();for(let h=1;h<=12;h++){
  const o=document.createElement('option');
  o.value=String(h).padStart(2,'0');
  o.textContent=String(h).padStart(2,'0');
