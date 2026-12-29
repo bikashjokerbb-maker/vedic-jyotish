@@ -141,7 +141,66 @@ header.top{background:#fffaf1!important}.section.alt{background:#fbf5e9!importan
 <p class="notice">Product prices are listed in INR. GST, if applicable, will be additional. Contact Vedic Astrology for gemstone details and available certification documents.</p>
 <section class="section"><div class="wrap"><div class="prashna"><div><div class="eyebrow">One question · A focused reading</div><h2>When you need clarity on a specific question</h2><p>Prashna Kundli is a traditional horary astrology approach in which a chart is considered for the time a question is asked. Submit one specific question with your order.</p><button class="btn" onclick="openOrder('prashna')">Submit a Prashna question · ₹360</button></div><div class="yesno">Yes / No<small>PRASHNA KUNDLI</small></div></div></div></section>
 <section class="section alt" id="process"><div class="wrap"><div class="section-head"><div class="eyebrow">Simple and secure</div><h2>How your reading works</h2></div><div class="process"><div class="step"><b>01</b><h3>Choose a service</h3><p>Select the report that matches the question or area you want to explore.</p></div><div class="step"><b>02</b><h3>Share your details</h3><p>Enter your contact details and any information requested for the selected reading.</p></div><div class="step"><b>03</b><h3>Pay securely</h3><p>Complete checkout. Your unique order reference is generated and payment status is recorded.</p></div></div></div></section>
-<section class="section" id="about"><div class="wrap"><div class="cta"><div><div class="eyebrow">Begin your reading</div><h2>Explore your next chapter with perspective.</h2><p style="color:var(--muted);margin-bottom:0">Choose a personalised Vedic astrology report.</p></div><a class="btn" href="#services">View all services →</a></div></div></section>
+<section class="section" id="consultations">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Personal Guidance</div>
+      <h2>One-to-One Astrology Consultations</h2>
+      <p>Personalised guidance through Vedic Jyotish, Numerology and Signature Astrology.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center;margin-bottom:35px">
+      <img src="/consultation-profile.jpg" alt="Bikash Chandra Behera" style="width:100%;max-width:420px;border-radius:16px;display:block;margin:auto">
+      <div>
+        <h2>Bikash Chandra Behera</h2>
+        <p><strong>Vedic Astrologer | Numerologist | Signature Astrology</strong></p>
+        <p>Ph.D. Scholar in Biotechnology with an academic research background and expertise in Vedic Jyotish, Numerology and Signature Astrology.</p>
+        <p>Offering personalised consultations on career, relationships, marriage, finances and personal growth.</p>
+        <p><strong>Consultation experience with 5,000+ clients.</strong></p>
+        <p>Every consultation is handled with individual attention and confidentiality.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Choose Your Consultation</h2>
+      <p>Audio and video sessions are available by appointment.</p>
+    </div>
+
+    <div class="gemgrid">
+      <article class="gem">
+        <h3>Audio Consultation</h3>
+        <p>30 Minutes</p>
+        <p class="price">₹1,499</p>
+        <button class="textbtn" onclick="openOrder('audio30')">Book Audio Session</button>
+      </article>
+
+      <article class="gem">
+        <h3>Audio Consultation</h3>
+        <p>60 Minutes</p>
+        <p class="price">₹2,499</p>
+        <button class="textbtn" onclick="openOrder('audio60')">Book Audio Session</button>
+      </article>
+
+      <article class="gem">
+        <h3>Video Consultation</h3>
+        <p>30 Minutes</p>
+        <p class="price">₹1,999</p>
+        <button class="textbtn" onclick="openOrder('video30')">Book Video Session</button>
+      </article><article class="gem">
+  <h3>Video Consultation</h3>
+  <p>60 Minutes</p>
+  <p class="price">₹3,499</p>
+  <button class="textbtn" onclick="openOrder('video60')">Book Video Session</button>
+</article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:30px">
+      <p>After completing payment, contact us on WhatsApp to arrange your consultation date and time.</p>
+      <a class="btn" href="https://wa.me/916372926108" target="_blank" rel="noopener">Contact on WhatsApp</a>
+    </div>
+  </div>
+</section><section class="section" id="about"><div class="wrap"><div class="cta"><div><div class="eyebrow">Begin your reading</div><h2>Explore your next chapter with perspective.</h2><p style="color:var(--muted);margin-bottom:0">Choose a personalised Vedic astrology report.</p></div><a class="btn" href="#services">View all services →</a></div></div></section>
 </main><section class="admin wrap" id="admin"><div class="eyebrow">Private area</div><h2>Customer orders</h2><p style="color:var(--muted)">Order references, service selection and verified payment status.</p><div style="overflow:auto"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Service</th><th>Amount</th><th>Status</th><th>UPI UTR</th><th>Created</th><th>Verify</th></tr></thead><tbody id="ordersBody"></tbody></table></div></section>
 <footer class="footer"><div class="wrap footrow"><div><div class="brand">Vedic astrology</div><div>Vedic Astrology Studio</div></div><div>© <span id="year"></span> Vedic Astrology. All rights reserved.<br>Astrology is a traditional belief-based practice, not a substitute for professional advice.</div><div><a href="#services">Services</a> · <a href="#gems">Gemstones</a> · <a href="#home">Back to top ↑</a></div></div></footer>
 <div class="modal" id="orderModal"><div class="dialog"><div class="eyebrow">Secure order</div><h2 id="modalTitle">Place your order</h2><p id="modalPrice"></p><form id="orderForm"><div class="field"><label for="custName">Full name</label><input id="custName" required maxlength="100" autocomplete="name"></div><div class="field"><label for="custEmail">Email address</label><input id="custEmail" type="email" required maxlength="150" autocomplete="email"></div><div class="field"><label for="custPhone">Mobile number</label><input id="custPhone" type="tel" required maxlength="20" autocomplete="tel"></div><div class="field">
