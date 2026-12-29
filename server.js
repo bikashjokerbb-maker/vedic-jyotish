@@ -45,7 +45,7 @@ app.post('/api/create-order',(req,res)=>{
   if(!service)return res.status(400).json({error:'Please select a valid service.'});
   if(!customer?.name?.trim()||!customer?.email?.trim()||!customer?.phone?.trim())return res.status(400).json({error:'Name, email and phone are required.'});
   let birth={};
-if(serviceId==='kundli'){
+if(!['aquamarine','emerald','pukhraj','neelam','manik','moti','moonga','opal','gomed','lehsunia'].includes(serviceId)){
  if(!birthDetails?.dob?.trim() ||
     !birthDetails?.birthTime?.trim() ||
     !birthDetails?.birthPlace?.trim()){
@@ -76,7 +76,9 @@ if(serviceId==='kundli'){
       '\nCustomer: ' + row.customer.name +
       '\nEmail: ' + row.customer.email +
       '\nPhone: ' + row.customer.phone +
-      '\nAmount: Rs. ' + row.amount +
+      '\nDate of Birth: ' + (row.birthDetails?.dob || 'Not provided') +
+'\nBirth Time: ' + (row.birthDetails?.birthTime || 'Not provided') +
+'\nBirth Place: ' + (row.birthDetails?.birthPlace || 'Not provided') +'\nAmount: Rs. ' + row.amount +
       '\nOrder ID: ' + row.reference
   })
 })
