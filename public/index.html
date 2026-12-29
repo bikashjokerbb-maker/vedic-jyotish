@@ -91,7 +91,8 @@ width:38%;
 padding:0;
 z-index:2;
 }
-.zodiac-wheel svg{width:100%;max-width:430px}
+.zodiac-wheel img{width:100%;max-width:430px;height:auto;display:block;animation:wheelSpin 60s linear infinite}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
 @media(max-width:700px){
 .zodiac-wheel{width:30%;right:2%;top:5px}
 }
