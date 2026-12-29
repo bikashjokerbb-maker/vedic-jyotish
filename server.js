@@ -32,8 +32,11 @@ const services = {
   moonga:{name:'Red Coral (Moonga) - 5 carats',amount:1250000},
   opal:{name:'Australian Opal - 6.99 carats',amount:13900000},
   gomed:{name:'Hessonite (Gomed) - 8.6 carats',amount:950000},
-  lehsunia:{name:"Cat's Eye (Lehsunia) - 6 carats",amount:210000}
-};
+  lehsunia:{name:"Cat's Eye (Lehsunia) - 6 carats",amount:210000},
+audio30:{name:'Audio Consultation - 30 Minutes',amount:149900},
+audio60:{name:'Audio Consultation - 60 Minutes',amount:249900},
+video30:{name:'Video Consultation - 30 Minutes',amount:199900},
+video60:{name:'Video Consultation - 60 Minutes',amount:349900}};
 function readOrders(){try{return JSON.parse(fs.readFileSync(DATA_FILE,'utf8'));}catch{return [];}}
 function writeOrders(rows){fs.writeFileSync(DATA_FILE,JSON.stringify(rows,null,2));}
 function makeId(){return 'AST-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+crypto.randomBytes(3).toString('hex').toUpperCase();}
