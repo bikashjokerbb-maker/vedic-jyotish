@@ -365,7 +365,7 @@ z-index:2;
 </section><section class="section" id="about"><div class="wrap"><div class="cta"><div><div class="eyebrow">Begin your reading</div><h2>Explore your next chapter with perspective.</h2><p style="color:var(--muted);margin-bottom:0">Choose a personalised Vedic astrology report.</p></div><a class="btn" href="#services">View all services →</a></div></div></section>
 </main><section class="admin wrap" id="admin"><div class="eyebrow">Private area</div><h2>Customer orders</h2><p style="color:var(--muted)">Order references, service selection and verified payment status.</p><div style="overflow:auto"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Service</th><th>Amount</th><th>Status</th><th>UPI UTR</th><th>Created</th><th>Verify</th></tr></thead><tbody id="ordersBody"></tbody></table></div></section>
 <footer class="footer"><div class="wrap footrow"><div><div class="brand">Vedic astrology</div><div>Vedic Astrology Studio</div></div><div>© <span id="year"></span> Vedic Astrology. All rights reserved.<br>Astrology is a traditional belief-based practice, not a substitute for professional advice.</div><div><a href="#services">Services</a> · <a href="#gems">Gemstones</a> · <a href="#home">Back to top ↑</a></div></div></footer>
-<div class="modal" id="orderModal"><div class="dialog"><div class="eyebrow">Secure order</div><h2 id="modalTitle">Place your order</h2><p id="modalPrice"></p><form id="orderForm"><div class="field"><label for="custName">Full name</label><input id="custName" required maxlength="100" autocomplete="name"></div><div class="field"><label for="custEmail">Email address</label><input id="custEmail" type="email" required maxlength="150" autocomplete="email"></div><div class="field"><label for="custPhone">Mobile number</label><input id="custPhone" type="tel" required maxlength="20" autocomplete="tel"></div><div class="field">
+<div class="modal" id=".modal{"><div class="dialog"><div class="eyebrow">Secure order</div><h2 id="modalTitle">Place your order</h2><p id="modalPrice"></p><form id="orderForm"><div class="field"><label for="custName">Full name</label><input id="custName" required maxlength="100" autocomplete="name"></div><div class="field"><label for="custEmail">Email address</label><input id="custEmail" type="email" required maxlength="150" autocomplete="email"></div><div class="field"><label for="custPhone">Mobile number</label><input id="custPhone" type="tel" required maxlength="20" autocomplete="tel"></div><div class="field">
   <label for="birthDob">Date of birth</label>
   <input id="birthDob" type="date" min="1950-01-01" max="2050-12-31" required>
 </div>
@@ -410,7 +410,7 @@ audio30:["Audio Consultation - 30 Minutes",1499],
 audio60:["Audio Consultation - 60 Minutes",2499],
 video30:["Video Consultation - 30 Minutes",1999],
 video60:["Video Consultation - 60 Minutes",3499]};
-const modal=document.getElementById('orderModal');
+const modal=document.getElementById('modal');
 
 function openOrder(id){
   if(!catalog[id]) return;
